@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAFAFC;
+    color: #1E1E2E;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #7C5DFA;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ue-card {
+    @apply bg-white border border-[#E5E7EB] rounded-2xl shadow-sm;
+  }
+
+  .ue-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#7C5DFA] hover:bg-[#6D28D9] text-white font-semibold px-5 py-2.5 text-base transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ue-btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E1E2E] hover:bg-[#27273A] text-white font-semibold px-5 py-2.5 text-base transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ue-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] font-semibold px-4 py-2.5 text-base transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ue-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#F8F9FB] border border-[#E5E7EB] text-[#1E1E2E] font-semibold px-4 py-2.5 text-base transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ue-input {
+    @apply w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-base text-[#1E1E2E] placeholder:text-[#6B7280] focus:border-[#7C5DFA] focus:outline-none transition-colors;
+  }
+
+  .ue-label {
+    @apply block text-sm font-semibold text-[#27273A] mb-1.5;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1E1E2E !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-container {
+    box-shadow: none !important;
+    border: 1px solid #E5E7EB !important;
+  }
+}
